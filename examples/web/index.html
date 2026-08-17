@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>chip-distribution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <div class="brand-block">
+          <p class="brand">chip-distribution</p>
+          <p class="tagline">
+            日 K 筹码分布近似 · 非真实持仓 ·
+            <a class="data-credit" href="https://klineshare.cn/" target="_blank" rel="noopener noreferrer">KlineShare</a>
+          </p>
+        </div>
+        <form class="controls" id="form">
+          <label>
+            <span>代码</span>
+            <input id="symbol" name="symbol" value="600519.SS" autocomplete="off" />
+          </label>
+          <label>
+            <span>根数</span>
+            <input id="count" name="count" type="number" min="20" max="500" value="120" />
+          </label>
+          <label>
+            <span>类型</span>
+            <select id="kind" name="kind">
+              <option value="stock">股票</option>
+              <option value="etf">ETF</option>
+              <option value="index">指数</option>
+            </select>
+          </label>
+          <label>
+            <span>分布</span>
+            <select id="mode" name="mode">
+              <option value="triangle">三角</option>
+              <option value="uniform">均匀</option>
+            </select>
+          </label>
+          <button type="submit" id="submit">计算</button>
+        </form>
+      </header>
+
+      <main class="stage">
+        <canvas id="chart" aria-label="K线与筹码分布"></canvas>
+        <div class="overlay" id="overlay" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="overlayText">拉取日 K…</p>
+        </div>
+      </main>
+
+      <footer class="summary" id="summary">
+        <p class="hint">十字光标悬停 K 线查看当日筹码峰 · 拖拽平移 · 滚轮缩放 · 数据 <a href="https://klineshare.cn/docs" target="_blank" rel="noopener noreferrer">KlineShare</a></p>
+      </footer>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

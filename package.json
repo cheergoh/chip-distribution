@@ -1,0 +1,54 @@
+{
+  "name": "chip-distribution",
+  "version": "0.1.0",
+  "description": "A-share chip distribution (筹码分布) from OHLCV bars — TypeScript, zero runtime deps",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cheergoh/chip-distribution.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cheergoh/chip-distribution/issues"
+  },
+  "homepage": "https://github.com/cheergoh/chip-distribution#readme",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "tsx --test test/**/*.test.ts",
+    "demo": "tsx examples/demo.ts",
+    "demo:web": "pnpm build && tsx examples/web/server.ts",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "keywords": [
+    "chip-distribution",
+    "筹码分布",
+    "ohlcv",
+    "a-share",
+    "quant",
+    "typescript",
+    "klineshare",
+    "realtime"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
